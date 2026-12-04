@@ -12,3 +12,7 @@ Build with Flutter stable: `flutter build web --wasm --release`. Set Vercel outp
 
 ## Offline
 Records and settings persist locally using SharedPreferences. Back up device data regularly; multi-device synchronization requires a separately deployed authenticated sync service.
+
+
+## CI artifacts
+GitHub Actions verifies Dart formatting, analyzer and engine tests, then builds the Flutter WebAssembly site and Android release APK. The workflow uploads both build artifacts. A release tag also publishes the APK.
