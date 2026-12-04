@@ -1,0 +1,4 @@
+class LeafResult { const LeafResult(this.netKg,this.deductionKg,this.payable); final double netKg,deductionKg,payable; }
+class LeafEngine { static LeafResult calculate({required double grossKg,required double tareKg,required double deductionPercent,required double ratePerKg}) { if(grossKg<0||tareKg<0||tareKg>grossKg||deductionPercent<0||deductionPercent>100||ratePerKg<0) throw ArgumentError('Invalid weighing inputs'); final eligible=grossKg-tareKg, deduction=eligible*deductionPercent/100, net=eligible-deduction; return LeafResult(net,deduction,net*ratePerKg); } }
+class DispatchEngine { static double shrinkage(double sent,double received) { if(sent<=0||received<0||received>sent) throw ArgumentError('Invalid receipt weight'); return (sent-received)/sent*100; } }
+class GrowerEngine { static double balance(double kg,double rate,double bonus,double advances)=>kg*(rate+bonus)-advances; }
