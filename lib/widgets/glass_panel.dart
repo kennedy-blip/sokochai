@@ -1,0 +1,3 @@
+import 'dart:ui' as ui;
+import 'package:flutter/material.dart';
+class GlassPanel extends StatelessWidget { const GlassPanel({super.key,required this.child,this.padding=const EdgeInsets.all(16)}); final Widget child; final EdgeInsetsGeometry padding; @override Widget build(BuildContext context)=>ClipRRect(borderRadius:BorderRadius.circular(20),child:BackdropFilter(filter:ui.ImageFilter.blur(sigmaX:12,sigmaY:12),child:Container(padding:padding,decoration:BoxDecoration(color:Theme.of(context).colorScheme.surface.withValues(alpha:.72),borderRadius:BorderRadius.circular(20),border:Border.all(color:Theme.of(context).dividerColor.withValues(alpha:.2))),child:child))); }
