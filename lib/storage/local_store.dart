@@ -1,0 +1,3 @@
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
+class LocalStore { late SharedPreferences p; Future<void> init() async {p=await SharedPreferences.getInstance();} List<Map<String,dynamic>> read(String k)=>(jsonDecode(p.getString(k)??'[]') as List).cast<Map<String,dynamic>>(); Future<void> write(String k,List<Map<String,dynamic>> v)=>p.setString(k,jsonEncode(v)); String get role=>p.getString('role')??'Buying Center Manager'; String get theme=>p.getString('theme')??'Highland Obsidian'; double get rate=>p.getDouble('rate')??25; double get deduction=>p.getDouble('deduction')??3; double get bonus=>p.getDouble('bonus')??1.5; Future<void> set(String k,String v)=>p.setString(k,v); Future<void> setNum(String k,double v)=>p.setDouble(k,v); }
